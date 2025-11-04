@@ -1,0 +1,12 @@
+{
+  "name": "cnd-robot-worker",
+  "version": "1.0.0",
+  "main": "process.js",
+  "scripts": {
+    "start": "node process.js"
+  },
+  "dependencies": {
+    "playwright": "^1.37.0",
+    "sqlite3": "^5.1.6"
+  }
+}

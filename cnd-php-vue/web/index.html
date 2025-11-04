@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>CND PHP + Vue (simple)</title></head>
+<body>
+  <div id="app">
+    <h1>CND PHP + Vue</h1>
+    <input id="cnpj" placeholder="CNPJ" />
+    <select id="prefeitura">
+      <option value="sao_paulo">São Paulo</option>
+      <option value="curitiba">Curitiba</option>
+    </select>
+    <button onclick="consultar()">Consultar</button>
+    <pre id="out"></pre>
+  </div>
+  <script>
+  async function consultar(){
+    const cnpj = document.getElementById('cnpj').value;
+    const prefeitura = document.getElementById('prefeitura').value;
+    const res = await fetch('../api/index.php', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({cnpj, prefeitura})
+    });
+    const data = await res.json();
+    document.getElementById('out').textContent = JSON.stringify(data, null, 2);
+  }
+  </script>
+</body>
+</html>

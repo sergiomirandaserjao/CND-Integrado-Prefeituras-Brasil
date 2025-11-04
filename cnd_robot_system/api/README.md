@@ -1,0 +1,1 @@
+API: runs on port 3002. See endpoints /api/consultar, /api/status/:id, /api/download/:id, /api/logs

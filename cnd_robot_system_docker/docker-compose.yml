@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: cnd_api
+    ports:
+      - "3002:3002"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./api:/usr/src/app
+      - ./api/storage:/usr/src/app/storage
+      - ./data/cnd_robot.sqlite3:/usr/src/app/cnd_robot.sqlite3
+    networks:
+      - cnd_network
+
+  worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    container_name: cnd_worker
+    depends_on:
+      - api
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - API_URL=http://api:3002
+      - API_POLL_INTERVAL=4000
+    volumes:
+      - ./worker:/usr/src/app
+      - ./api/storage:/usr/src/app/api/storage
+      - ./data/cnd_robot.sqlite3:/usr/src/app/api/cnd_robot.sqlite3
+    networks:
+      - cnd_network
+
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    container_name: cnd_dashboard
+    ports:
+      - "5174:5174"
+    depends_on:
+      - api
+    restart: unless-stopped
+    environment:
+      - VITE_API_BASE_URL=http://localhost:3002
+    volumes:
+      - ./dashboard:/usr/src/app
+    networks:
+      - cnd_network
+
+networks:
+  cnd_network:
+    driver: bridge
